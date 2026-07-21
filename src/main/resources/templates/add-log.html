@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add / Edit Log</title>
+
+    <style>
+        body{
+            font-family:Arial, sans-serif;
+            background:#f4f6f8;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:450px;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,.2);
+        }
+
+        h2{
+            text-align:center;
+            color:#1565c0;
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-top:15px;
+            font-weight:bold;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            box-sizing:border-box;
+        }
+
+        .buttons{
+            margin-top:20px;
+            display:flex;
+            gap:10px;
+        }
+
+        button{
+            flex:1;
+            padding:10px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            color:white;
+            font-size:15px;
+        }
+
+        .save{
+            background:#1565c0;
+        }
+
+        .cancel{
+            background:#757575;
+        }
+
+        .save:hover{
+            background:#0d47a1;
+        }
+
+        .cancel:hover{
+            background:#555;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 th:text="${log.id == null ? 'Add New Log' : 'Edit Log'}">
+        Add New Log
+    </h2>
+
+    <form th:action="${log.id == null} ? @{/save} : @{/update}"
+          th:object="${log}"
+          method="post">
+
+        <!-- Hidden ID for editing -->
+        <input type="hidden" th:field="*{id}">
+
+        <label>Log Level</label>
+
+        <select th:field="*{logLevel}">
+            <option value="INFO">INFO</option>
+            <option value="WARN">WARN</option>
+            <option value="ERROR">ERROR</option>
+        </select>
+
+        <label>Service Name</label>
+        <input type="text"
+               th:field="*{serviceName}"
+               required>
+
+        <label>Message</label>
+        <input type="text"
+               th:field="*{message}"
+               required>
+
+        <label>Timestamp</label>
+        <input type="datetime-local"
+               th:field="*{timestamp}"
+               required>
+
+        <div class="buttons">
+
+            <button class="save"
+                    type="submit"
+                    th:text="${log.id == null ? 'Save' : 'Update'}">
+                Save
+            </button>
+
+            <button class="cancel"
+                    type="button"
+                    onclick="window.location='/'">
+                Cancel
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
